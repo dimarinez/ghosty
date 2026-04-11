@@ -844,3 +844,39 @@ body {
     max-height: 550px;
   }
 }
+
+/* On mobile, shrink the GameOver header so the leaderboard gets the screen */
+@media (max-width: 640px) {
+  .game-over {
+    padding: 8px 12px 32px;
+  }
+
+  .game-over .logo img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .game-over .logo {
+    margin-bottom: 4px;
+  }
+
+  .game-over-title {
+    font-size: 22px;
+    margin-bottom: 2px;
+  }
+
+  .game-over-message {
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .leaderboard-toggle {
+    margin: 4px auto 16px;
+    padding: 4px;
+  }
+
+  .toggle-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+}
