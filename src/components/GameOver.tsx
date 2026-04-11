@@ -45,10 +45,7 @@ export function GameOver({ roundNumber, tallies }: GameOverProps) {
         <img src="/ghosty-logo.png" alt="Ghosty" />
       </div>
       <h1 className="game-over-title">Round {roundNumber} Complete</h1>
-      <p className="game-over-message">Here's what everyone thinks.</p>
-      <p className="game-over-disclaimer">
-        No right answers — just what the crowd voted.
-      </p>
+      <p className="game-over-message">Here's what fans voted.</p>
 
       <div className="leaderboard-toggle" role="tablist">
         <button
