@@ -27,8 +27,10 @@ export function ResultModal({
 
   // Tallies returned from the view include the vote we just cast.
   const totalVotes = tally?.totalVotes ?? 0;
-  const realPct = pct(tally?.realVotes ?? 0, totalVotes);
-  const ghostPct = pct(tally?.ghostVotes ?? 0, totalVotes);
+  const realVotes = tally?.realVotes ?? 0;
+  const ghostVotes = tally?.ghostVotes ?? 0;
+  const realPct = pct(realVotes, totalVotes);
+  const ghostPct = pct(ghostVotes, totalVotes);
   const myVoteShare = vote === 'ghost' ? ghostPct : realPct;
   const isLoneVoter = totalVotes <= 1;
 
@@ -68,7 +70,7 @@ export function ResultModal({
             ) : (
               <>
                 <p className="vote-summary">
-                  <strong>{myVoteShare}%</strong> of people agree with you.
+                  <strong>{myVoteShare}%</strong> agree with you
                 </p>
 
                 <div className="vote-bar">
@@ -85,9 +87,17 @@ export function ResultModal({
                 </div>
 
                 <div className="vote-bar-legend">
-                  <span>🎹 Real {realPct}%</span>
-                  <span>👻 Ghost {ghostPct}%</span>
+                  <span>
+                    🎹 Real {realVotes} ({realPct}%)
+                  </span>
+                  <span>
+                    👻 Ghost {ghostVotes} ({ghostPct}%)
+                  </span>
                 </div>
+
+                <p className="vote-total">
+                  {totalVotes} total {totalVotes === 1 ? 'vote' : 'votes'}
+                </p>
               </>
             )}
 

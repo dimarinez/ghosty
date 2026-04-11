@@ -271,16 +271,6 @@ function App() {
     };
   }, [completedRoundId]);
 
-  const handleRefreshTallies = async () => {
-    if (state.status !== 'completed') return;
-    try {
-      const tallies = await getRoundTallies(state.round.id);
-      setState({ status: 'completed', round: state.round, tallies });
-    } catch (err) {
-      setState({ status: 'error', message: (err as Error).message });
-    }
-  };
-
   const handleSignOut = async () => {
     try {
       await signOut();
@@ -351,7 +341,6 @@ function App() {
         <GameOver
           roundNumber={state.round.roundNumber}
           tallies={state.tallies}
-          onRefresh={handleRefreshTallies}
         />
         <div className="auth-footer">
           <span className="auth-email">{userEmail}</span>
@@ -395,7 +384,16 @@ function App() {
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.5 }}
           >
-            Round {state.round.roundNumber} · {state.djs.length} djs to vote on
+            Round {state.round.roundNumber} · {state.djs.length} djs this week
+          </motion.p>
+
+          <motion.p
+            className="tagline"
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.55 }}
+          >
+            Who makes their own music? Who uses ghost producers?
           </motion.p>
 
           <motion.div
@@ -460,6 +458,8 @@ function App() {
           style={{ width: `${(session.currentIndex / deck.length) * 100}%` }}
         />
       </div>
+
+      <p className="quiz-prompt">Do they use a ghost producer?</p>
 
       <main className="card-container">
         <AnimatePresence>

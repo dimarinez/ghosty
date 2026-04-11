@@ -84,7 +84,7 @@ export function LoginScreen() {
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.3 }}
           >
-            Enter your email to play. We'll send you a code.
+            Real or ghost-produced? Vote on this week's djs.
           </motion.p>
 
           <motion.form

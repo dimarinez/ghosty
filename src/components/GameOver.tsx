@@ -7,7 +7,6 @@ type LeaderboardMode = 'ghost' | 'real';
 interface GameOverProps {
   roundNumber: number;
   tallies: DjVoteTally[];
-  onRefresh: () => Promise<void>;
 }
 
 function pct(part: number, total: number): number {
@@ -15,19 +14,8 @@ function pct(part: number, total: number): number {
   return Math.round((part / total) * 100);
 }
 
-export function GameOver({ roundNumber, tallies, onRefresh }: GameOverProps) {
+export function GameOver({ roundNumber, tallies }: GameOverProps) {
   const [mode, setMode] = useState<LeaderboardMode>('ghost');
-  const [refreshing, setRefreshing] = useState(false);
-
-  const handleRefresh = async () => {
-    if (refreshing) return;
-    setRefreshing(true);
-    try {
-      await onRefresh();
-    } finally {
-      setRefreshing(false);
-    }
-  };
 
   const sorted = useMemo(() => {
     const copy = [...tallies];
@@ -53,20 +41,14 @@ export function GameOver({ roundNumber, tallies, onRefresh }: GameOverProps) {
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.4 }}
     >
-      <div className="game-over-emoji">🏁</div>
+      <div className="logo">
+        <img src="/ghosty-logo.png" alt="Ghosty" />
+      </div>
       <h1 className="game-over-title">Round {roundNumber} Complete</h1>
       <p className="game-over-message">Here's what everyone thinks.</p>
-
-      <button
-        type="button"
-        className="refresh-btn"
-        onClick={handleRefresh}
-        disabled={refreshing}
-        aria-label="Refresh tallies"
-      >
-        <span className={`refresh-icon ${refreshing ? 'spinning' : ''}`}>↻</span>
-        {refreshing ? 'Refreshing…' : 'Refresh'}
-      </button>
+      <p className="game-over-disclaimer">
+        No right answers — just what the crowd voted.
+      </p>
 
       <div className="leaderboard-toggle" role="tablist">
         <button
@@ -76,7 +58,7 @@ export function GameOver({ roundNumber, tallies, onRefresh }: GameOverProps) {
           className={`toggle-btn ${mode === 'ghost' ? 'active' : ''}`}
           onClick={() => setMode('ghost')}
         >
-          👻 Most Ghost
+          👻 Voted Ghost
         </button>
         <button
           type="button"
@@ -85,7 +67,7 @@ export function GameOver({ roundNumber, tallies, onRefresh }: GameOverProps) {
           className={`toggle-btn ${mode === 'real' ? 'active' : ''}`}
           onClick={() => setMode('real')}
         >
-          🎹 Most Real
+          🎹 Voted Real
         </button>
       </div>
 

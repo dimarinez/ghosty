@@ -78,6 +78,15 @@ body {
   margin-bottom: 48px;
 }
 
+.tagline {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--text-secondary);
+  max-width: 320px;
+  margin: -32px auto 32px;
+  line-height: 1.5;
+}
+
 .instructions {
   display: flex;
   flex-direction: column;
@@ -85,6 +94,23 @@ body {
   margin-bottom: 48px;
   width: 100%;
   max-width: 320px;
+}
+
+.quiz-prompt {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+  margin: 12px 0 4px;
+  letter-spacing: 0.3px;
+}
+
+.game-over-disclaimer {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--text-secondary);
+  opacity: 0.7;
+  margin-top: -8px;
 }
 
 .instruction {
@@ -656,6 +682,16 @@ body {
   margin-top: 6px;
 }
 
+.vote-total {
+  font-size: 11px;
+  color: var(--text-secondary);
+  opacity: 0.6;
+  text-align: center;
+  margin-top: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
 /* GameOver leaderboard */
 .game-over {
   width: 100%;
@@ -668,47 +704,6 @@ body {
   text-align: center;
   overflow-y: auto;
   max-height: 100dvh;
-}
-
-.refresh-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--bg-card);
-  color: var(--text-secondary);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 999px;
-  padding: 8px 16px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  margin: 12px auto 0;
-  transition: color 0.2s, border-color 0.2s;
-}
-
-.refresh-btn:hover:not(:disabled) {
-  color: var(--text-primary);
-  border-color: rgba(255, 255, 255, 0.2);
-}
-
-.refresh-btn:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
-.refresh-icon {
-  display: inline-block;
-  font-size: 16px;
-  line-height: 1;
-}
-
-.refresh-icon.spinning {
-  animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
 }
 
 .leaderboard-toggle {
