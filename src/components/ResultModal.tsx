@@ -1,15 +1,36 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import type { DJ } from '../data/djs';
+import type { DJ, DjVoteTally, VoteChoice } from '../lib/types';
 
 interface ResultModalProps {
   show: boolean;
-  isCorrect: boolean;
   dj: DJ | null;
+  vote: VoteChoice | null;
+  tally: DjVoteTally | null;
+  loading: boolean;
   onContinue: () => void;
 }
 
-export function ResultModal({ show, isCorrect, dj, onContinue }: ResultModalProps) {
-  if (!dj) return null;
+function pct(part: number, total: number): number {
+  if (total <= 0) return 0;
+  return Math.round((part / total) * 100);
+}
+
+export function ResultModal({
+  show,
+  dj,
+  vote,
+  tally,
+  loading,
+  onContinue,
+}: ResultModalProps) {
+  if (!dj || !vote) return null;
+
+  // Tallies returned from the view include the vote we just cast.
+  const totalVotes = tally?.totalVotes ?? 0;
+  const realPct = pct(tally?.realVotes ?? 0, totalVotes);
+  const ghostPct = pct(tally?.ghostVotes ?? 0, totalVotes);
+  const myVoteShare = vote === 'ghost' ? ghostPct : realPct;
+  const isLoneVoter = totalVotes <= 1;
 
   return (
     <AnimatePresence>
@@ -22,28 +43,53 @@ export function ResultModal({ show, isCorrect, dj, onContinue }: ResultModalProp
           onClick={onContinue}
         >
           <motion.div
-            className={`result-modal ${isCorrect ? 'correct' : 'incorrect'}`}
+            className="result-modal"
             initial={{ scale: 0.8, opacity: 0, y: 50 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.8, opacity: 0, y: 50 }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="result-emoji">
-              {isCorrect ? '🎯' : '❌'}
-            </div>
+            <div className="result-emoji">{vote === 'ghost' ? '👻' : '🎹'}</div>
 
             <h2 className="result-title">
-              {isCorrect ? 'Correct!' : 'Wrong!'}
+              You voted {vote === 'ghost' ? 'Ghost' : 'Real'}
             </h2>
 
             <div className="result-answer">
               <span className="dj-name">{dj.name}</span>
-              <span className="answer-label">
-                {dj.isGhostProduced ? 'Uses Ghost Producers' : 'Real Producer'}
-              </span>
             </div>
 
-            <p className="fun-fact">{dj.funFact}</p>
+            {loading ? (
+              <p className="vote-summary">Tallying votes…</p>
+            ) : isLoneVoter ? (
+              <p className="vote-summary">
+                You're the first person to vote on {dj.name}.
+              </p>
+            ) : (
+              <>
+                <p className="vote-summary">
+                  <strong>{myVoteShare}%</strong> of people agree with you.
+                </p>
+
+                <div className="vote-bar">
+                  <div
+                    className="vote-bar-real"
+                    style={{ width: `${realPct}%` }}
+                    aria-label={`${realPct}% real`}
+                  />
+                  <div
+                    className="vote-bar-ghost"
+                    style={{ width: `${ghostPct}%` }}
+                    aria-label={`${ghostPct}% ghost`}
+                  />
+                </div>
+
+                <div className="vote-bar-legend">
+                  <span>🎹 Real {realPct}%</span>
+                  <span>👻 Ghost {ghostPct}%</span>
+                </div>
+              </>
+            )}
 
             <motion.button
               className="continue-btn"
