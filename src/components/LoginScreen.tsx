@@ -36,8 +36,8 @@ export function LoginScreen() {
   const handleVerifyCode = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleanCode = code.replace(/\s+/g, '');
-    if (!/^\d{8}$/.test(cleanCode)) {
-      setError('Enter the 8-digit code from your email');
+    if (!/^\d{6}$/.test(cleanCode)) {
+      setError('Enter the 6-digit code from your email');
       return;
     }
     setError(null);
@@ -50,24 +50,6 @@ export function LoginScreen() {
     } finally {
       setBusy(false);
     }
-  };
-
-  const handleResend = async () => {
-    setError(null);
-    setBusy(true);
-    try {
-      await sendOtp(email);
-    } catch (err) {
-      setError((err as Error).message);
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const handleUseDifferentEmail = () => {
-    setStep('enter_email');
-    setCode('');
-    setError(null);
   };
 
   return (
@@ -160,13 +142,13 @@ export function LoginScreen() {
               inputMode="numeric"
               autoComplete="one-time-code"
               className="email-input otp-input"
-              placeholder="12345678"
+              placeholder="123456"
               value={code}
               onChange={(e) => {
                 setCode(e.target.value);
                 if (error) setError(null);
               }}
-              maxLength={8}
+              maxLength={6}
               autoFocus
               required
               disabled={busy}
@@ -181,26 +163,6 @@ export function LoginScreen() {
             >
               {busy ? 'Verifying…' : 'Verify'}
             </motion.button>
-
-            <div className="auth-actions">
-              <button
-                type="button"
-                className="link-btn"
-                onClick={handleResend}
-                disabled={busy}
-              >
-                Resend code
-              </button>
-              <span className="dot-sep">·</span>
-              <button
-                type="button"
-                className="link-btn"
-                onClick={handleUseDifferentEmail}
-                disabled={busy}
-              >
-                Use a different email
-              </button>
-            </div>
           </motion.form>
         </>
       )}
