@@ -97,15 +97,6 @@ body {
   max-width: 320px;
 }
 
-.quiz-prompt {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  text-align: center;
-  margin: 12px 0 4px;
-  letter-spacing: 0.3px;
-}
-
 .game-over-disclaimer {
   font-size: 12px;
   font-style: italic;

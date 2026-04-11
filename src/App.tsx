@@ -459,8 +459,6 @@ function App() {
         />
       </div>
 
-      <p className="quiz-prompt">Do they use a ghost producer?</p>
-
       <main className="card-container">
         <AnimatePresence>
           {nextDJ && (
