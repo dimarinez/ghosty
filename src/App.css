@@ -528,6 +528,7 @@ body {
   border-radius: 50px;
   cursor: pointer;
   width: 100%;
+  margin-top: 20px;
 }
 
 /* Game Over */
