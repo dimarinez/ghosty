@@ -445,9 +445,15 @@ function App() {
       <header className="header">
         <div className="header-logo">👻 GHOSTY</div>
         <div className="score-display">
-          <span className="score">
+          <motion.span
+            key={session.currentIndex}
+            className="score"
+            initial={{ scale: 1.2 }}
+            animate={{ scale: 1 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 15 }}
+          >
             {Math.min(session.currentIndex + 1, deck.length)} / {deck.length}
-          </span>
+          </motion.span>
           <span className="score">Round {round.roundNumber}</span>
         </div>
       </header>
@@ -484,7 +490,9 @@ function App() {
         <motion.button
           className="control-btn real-btn"
           onClick={() => handleSwipe('real')}
-          whileTap={{ scale: 0.9 }}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.9, boxShadow: '0 0 20px rgba(16, 185, 129, 0.5)' }}
+          transition={{ type: 'spring', stiffness: 400, damping: 17 }}
         >
           <span className="btn-icon">🎹</span>
           <span className="btn-text">Real</span>
@@ -493,7 +501,9 @@ function App() {
         <motion.button
           className="control-btn ghost-btn"
           onClick={() => handleSwipe('ghost')}
-          whileTap={{ scale: 0.9 }}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.9, boxShadow: '0 0 20px rgba(139, 92, 246, 0.5)' }}
+          transition={{ type: 'spring', stiffness: 400, damping: 17 }}
         >
           <span className="btn-icon">👻</span>
           <span className="btn-text">Ghost</span>

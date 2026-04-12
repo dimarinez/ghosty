@@ -806,6 +806,85 @@ body {
   margin-top: 8px;
 }
 
+/* ── Micro Animations ── */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pulse-hint {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes progress-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+@keyframes score-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.logo {
+  animation: float 3s ease-in-out infinite;
+}
+
+.start-btn,
+.continue-btn,
+.play-again-btn {
+  background-size: 200% auto;
+  background-image: linear-gradient(
+    90deg,
+    var(--gradient-start) 0%,
+    var(--gradient-end) 30%,
+    rgba(255, 255, 255, 0.25) 50%,
+    var(--gradient-end) 70%,
+    var(--gradient-start) 100%
+  );
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+.swipe-hint span {
+  animation: pulse-hint 2s ease-in-out infinite;
+}
+
+.swipe-hint .hint-right {
+  animation-delay: 0.5s;
+}
+
+.progress-fill {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: progress-shimmer 2s ease-in-out infinite;
+}
+
+.score {
+  transition: transform 0.25s ease;
+}
+
+.score.pop {
+  animation: score-pop 0.3s ease;
+}
+
 /* Responsive */
 @media (max-width: 380px) {
   .title {

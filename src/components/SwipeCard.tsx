@@ -44,6 +44,10 @@ export function SwipeCard({ dj, onSwipe, isTop }: SwipeCardProps) {
       dragElastic={0.9}
       onDragEnd={handleDragEnd}
       whileTap={{ cursor: 'grabbing' }}
+      initial={{ scale: 0.9, opacity: 0, y: 30 }}
+      animate={{ scale: 1, opacity: 1, y: 0 }}
+      exit={{ scale: 0.8, opacity: 0, transition: { duration: 0.2 } }}
+      transition={{ type: 'spring', stiffness: 300, damping: 25 }}
     >
       <motion.div
         className="swipe-indicator ghost-indicator"

@@ -51,11 +51,23 @@ export function ResultModal({
             exit={{ scale: 0.8, opacity: 0, y: 50 }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="result-emoji">{vote === 'ghost' ? '👻' : '🎹'}</div>
+            <motion.div
+              className="result-emoji"
+              initial={{ scale: 0, rotate: -20 }}
+              animate={{ scale: 1, rotate: 0 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 12, delay: 0.15 }}
+            >
+              {vote === 'ghost' ? '👻' : '🎹'}
+            </motion.div>
 
-            <h2 className="result-title">
+            <motion.h2
+              className="result-title"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25 }}
+            >
               You voted {vote === 'ghost' ? 'Ghost' : 'Real'}
-            </h2>
+            </motion.h2>
 
             <div className="result-answer">
               <span className="dj-name">{dj.name}</span>

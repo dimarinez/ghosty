@@ -74,7 +74,13 @@ export function GameOver({ roundNumber, tallies }: GameOverProps) {
           const ghostPct = pct(dj.ghostVotes, dj.totalVotes);
           const headlinePct = mode === 'ghost' ? ghostPct : realPct;
           return (
-            <li key={dj.djId} className="leaderboard-row">
+            <motion.li
+              key={dj.djId}
+              className="leaderboard-row"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: idx * 0.06, duration: 0.3 }}
+            >
               <div className="leaderboard-rank">{idx + 1}</div>
               <img
                 className="leaderboard-image"
@@ -112,7 +118,7 @@ export function GameOver({ roundNumber, tallies }: GameOverProps) {
                   {dj.totalVotes} {dj.totalVotes === 1 ? 'vote' : 'votes'}
                 </div>
               </div>
-            </li>
+            </motion.li>
           );
         })}
       </ul>
