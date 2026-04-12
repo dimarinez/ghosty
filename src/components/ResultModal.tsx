@@ -55,7 +55,7 @@ export function ResultModal({
               className="result-emoji"
               initial={{ scale: 0, rotate: -20 }}
               animate={{ scale: 1, rotate: 0 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 12, delay: 0.15 }}
+              transition={{ duration: 0.35, ease: 'easeOut', delay: 0.15 }}
             >
               {vote === 'ghost' ? '👻' : '🎹'}
             </motion.div>

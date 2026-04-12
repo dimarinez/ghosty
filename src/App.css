@@ -839,7 +839,6 @@ body {
 }
 
 .start-btn,
-.continue-btn,
 .play-again-btn {
   background-size: 200% auto;
   background-image: linear-gradient(
